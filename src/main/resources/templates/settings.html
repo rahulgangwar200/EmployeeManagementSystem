@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Settings - Employee Management System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .settings-card {
+            background: var(--card);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 25px;
+            height: 100%;
+        }
+
+        .settings-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(13, 110, 253, 0.12);
+            color: var(--primary);
+            border-radius: 12px;
+            font-size: 22px;
+        }
+
+        .settings-card .form-label {
+            font-weight: 600;
+        }
+
+        .profile-info {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .profile-info:last-child {
+            border-bottom: none;
+        }
+
+        .profile-label {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .profile-value {
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .password-toggle {
+            background: var(--card);
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+        .password-toggle:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        [data-theme="dark"] .password-toggle {
+            background: #374151;
+            color: white;
+            border-color: #4b5563;
+        }
+
+       
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container-fluid">
+
+    <div class="row">
+
+        <!-- Sidebar -->
+        <aside th:replace="~{fragments/sidebar :: sidebar}"></aside>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <!-- Main Content -->
+        <div class="col-md-9 col-lg-10 p-3 p-md-4">
+
+            <h3 class="fw-bold mb-1">
+                <i class="bi bi-gear"></i> Settings
+            </h3>
+
+            <p class="text-secondary mb-4">
+                Manage your admin profile and account security.
+            </p>
+
+            <!-- Success Message -->
+            <div th:if="${success}"
+                 class="alert alert-success alert-dismissible fade show"
+                 role="alert">
+
+                <i class="bi bi-check-circle-fill"></i>
+                <span th:text="${success}"></span>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert"></button>
+            </div>
+
+            <!-- Error Message -->
+            <div th:if="${error}"
+                 class="alert alert-danger alert-dismissible fade show"
+                 role="alert">
+
+                <i class="bi bi-exclamation-circle-fill"></i>
+                <span th:text="${error}"></span>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert"></button>
+            </div>
+
+            <div class="row g-4">
+
+                <!-- Admin Profile -->
+                <div class="col-12 col-xl-5">
+
+                    <div class="settings-card">
+
+                        <div class="d-flex align-items-center gap-3 mb-4">
+
+                            <div class="settings-icon">
+                                <i class="bi bi-person-circle"></i>
+                            </div>
+
+                            <div>
+                                <h5 class="mb-1">Admin Profile</h5>
+                                <small class="text-secondary">
+                                    Your account information
+                                </small>
+                            </div>
+
+                        </div>
+
+                        <div class="profile-info">
+                            <div class="profile-label">Admin ID</div>
+                            <div class="profile-value"
+                                 th:text="${admin.id}"></div>
+                        </div>
+
+                        <div class="profile-info">
+                            <div class="profile-label">Full Name</div>
+                            <div class="profile-value"
+                                 th:text="${admin.name}"></div>
+                        </div>
+
+                        <div class="profile-info">
+                            <div class="profile-label">Username</div>
+                            <div class="profile-value"
+                                 th:text="${admin.username}"></div>
+                        </div>
+
+                        <div class="profile-info">
+                            <div class="profile-label">Email Address</div>
+                            <div class="profile-value"
+                                 th:text="${admin.email}"></div>
+                        </div>
+
+                        <div class="mt-4">
+                            <span class="badge bg-success">
+                                <i class="bi bi-shield-check"></i>
+                                Primary Administrator
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Update Profile -->
+                <div class="col-12 col-xl-7">
+
+                    <div class="settings-card">
+
+                        <div class="d-flex align-items-center gap-3 mb-4">
+
+                            <div class="settings-icon">
+                                <i class="bi bi-person-gear"></i>
+                            </div>
+
+                            <div>
+                                <h5 class="mb-1">Update Profile</h5>
+                                <small class="text-secondary">
+                                    Change your personal information
+                                </small>
+                            </div>
+
+                        </div>
+
+                        <form th:action="@{/settings/profile/update}"
+                              method="post">
+
+                            <input type="hidden"
+                                   th:name="${_csrf.parameterName}"
+                                   th:value="${_csrf.token}">
+
+                            <input type="hidden"
+                                   name="id"
+                                   th:value="${admin.id}">
+
+                            <div class="mb-3">
+
+                                <label class="form-label">Full Name</label>
+
+                                <input type="text"
+                                       name="name"
+                                       class="form-control"
+                                       th:value="${admin.name}"
+                                       placeholder="Enter your name"
+                                       required>
+
+                            </div>
+
+                            <div class="mb-3">
+
+                                <label class="form-label">Username</label>
+
+                                <input type="text"
+                                       name="username"
+                                       class="form-control"
+                                       th:value="${admin.username}"
+                                       placeholder="Enter username"
+                                       required>
+
+                            </div>
+
+                            <div class="mb-4">
+
+                                <label class="form-label">Email Address</label>
+
+                                <input type="email"
+                                       name="email"
+                                       class="form-control"
+                                       th:value="${admin.email}"
+                                       placeholder="Enter email address"
+                                       required>
+
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-save"></i>
+                                Update Profile
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+                <!-- Change Password -->
+                <div class="col-12">
+
+                    <div class="settings-card">
+
+                        <div class="d-flex align-items-center gap-3 mb-4">
+
+                            <div class="settings-icon">
+                                <i class="bi bi-shield-lock"></i>
+                            </div>
+
+                            <div>
+                                <h5 class="mb-1">Change Password</h5>
+                                <small class="text-secondary">
+                                    Keep your account secure
+                                </small>
+                            </div>
+
+                        </div>
+
+                        <form th:action="@{/settings/password/change}"
+                              method="post">
+
+                            <input type="hidden"
+                                   th:name="${_csrf.parameterName}"
+                                   th:value="${_csrf.token}">
+
+                            <input type="hidden"
+                                   name="id"
+                                   th:value="${admin.id}">
+
+                            <div class="row g-3">
+
+                                <!-- Current Password -->
+                                <div class="col-12 col-md-4">
+
+                                    <label class="form-label">
+                                        Current Password
+                                    </label>
+
+                                    <div class="input-group">
+
+                                        <input type="password"
+                                               name="currentPassword"
+                                               id="currentPassword"
+                                               class="form-control"
+                                               placeholder="Current password"
+                                               required>
+
+                                        <button class="btn password-toggle"
+                                                type="button"
+                                                onclick="togglePassword('currentPassword', this)"
+                                                aria-label="Show or hide current password">
+
+                                            <i class="bi bi-eye"></i>
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- New Password -->
+                                <div class="col-12 col-md-4">
+
+                                    <label class="form-label">
+                                        New Password
+                                    </label>
+
+                                    <div class="input-group">
+
+                                        <input type="password"
+                                               name="newPassword"
+                                               id="newPassword"
+                                               class="form-control"
+                                               placeholder="New password"
+                                               minlength="8"
+                                               required>
+
+                                        <button class="btn password-toggle"
+                                                type="button"
+                                                onclick="togglePassword('newPassword', this)"
+                                                aria-label="Show or hide new password">
+
+                                            <i class="bi bi-eye"></i>
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- Confirm Password -->
+                                <div class="col-12 col-md-4">
+
+                                    <label class="form-label">
+                                        Confirm New Password
+                                    </label>
+
+                                    <div class="input-group">
+
+                                        <input type="password"
+                                               name="confirmPassword"
+                                               id="confirmPassword"
+                                               class="form-control"
+                                               placeholder="Confirm password"
+                                               minlength="8"
+                                               required>
+
+                                        <button class="btn password-toggle"
+                                                type="button"
+                                                onclick="togglePassword('confirmPassword', this)"
+                                                aria-label="Show or hide confirm password">
+
+                                            <i class="bi bi-eye"></i>
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="mt-4">
+
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-key"></i>
+                                    Change Password
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Theme JS -->
+<script th:src="@{/js/theme.js}"></script>
+
+<!-- Show / Hide Password -->
+<script>
+    function togglePassword(inputId, button) {
+
+        const input = document.getElementById(inputId);
+        const icon = button.querySelector("i");
+
+        if (input.type === "password") {
+
+            input.type = "text";
+
+            icon.classList.remove("bi-eye");
+            icon.classList.add("bi-eye-slash");
+
+        } else {
+
+            input.type = "password";
+
+            icon.classList.remove("bi-eye-slash");
+            icon.classList.add("bi-eye");
+
+        }
+    }
+</script>
+
+</body>
+</html>

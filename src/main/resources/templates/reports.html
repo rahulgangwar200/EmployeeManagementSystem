@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports | Employee Management System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        /* Reports Page Layout */
+        .reports-content {
+            min-width: 0;
+            padding: 25px;
+        }
+
+        .report-heading {
+            margin-bottom: 25px;
+        }
+
+        .report-card {
+            background: var(--card);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.05);
+            height: 100%;
+            padding: 22px;
+            transition: 0.2s ease;
+        }
+
+        .report-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .report-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .report-number {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .report-label {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .report-section {
+            margin-bottom: 28px;
+        }
+
+        .report-section-title {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .report-table {
+            margin-bottom: 0;
+            min-width: 350px;
+        }
+
+        .report-table th {
+            white-space: nowrap;
+        }
+
+        .report-table td {
+            vertical-align: middle;
+        }
+
+        .report-month-form {
+            max-width: 600px;
+        }
+
+        /* Sidebar */
+        .reports-sidebar {
+            min-width: 0;
+        }
+
+        
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- Sidebar -->
+        <aside th:replace="~{fragments/sidebar :: sidebar}"></aside>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+        <!-- Main Content -->
+        <main class="col-md-9 col-lg-10 reports-content">
+
+            <div class="report-heading">
+
+                <h2 class="fw-bold mb-1">
+                    <i class="bi bi-bar-chart-fill text-primary"></i>
+                    Reports & Analytics
+                </h2>
+
+                <p class="text-secondary mb-0">
+                    Employee, department and attendance overview
+                </p>
+
+            </div>
+
+
+            <!-- Employee Summary -->
+            <section class="report-section">
+
+                <h5 class="report-section-title">
+                    Employee Summary
+                </h5>
+
+                <div class="row g-3">
+
+                    <div class="col-12 col-sm-6 col-xl-4">
+                        <div class="report-card">
+                            <div class="report-icon text-primary">
+                                <i class="bi bi-people"></i>
+                            </div>
+
+                            <p class="report-label">Total Employees</p>
+
+                            <h2 class="report-number"
+                                th:text="${totalEmployees}">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-xl-4">
+                        <div class="report-card">
+                            <div class="report-icon text-success">
+                                <i class="bi bi-person-check"></i>
+                            </div>
+
+                            <p class="report-label">Active Employees</p>
+
+                            <h2 class="report-number"
+                                th:text="${activeEmployees}">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-xl-4">
+                        <div class="report-card">
+                            <div class="report-icon text-danger">
+                                <i class="bi bi-person-x"></i>
+                            </div>
+
+                            <p class="report-label">Inactive Employees</p>
+
+                            <h2 class="report-number"
+                                th:text="${inactiveEmployees}">0</h2>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Department Summary -->
+            <section class="report-section">
+
+                <h5 class="report-section-title">
+                    Department Summary
+                </h5>
+
+                <div class="row g-3">
+
+                    <div class="col-12 col-sm-6 col-xl-4">
+                        <div class="report-card">
+                            <div class="report-icon text-primary">
+                                <i class="bi bi-building"></i>
+                            </div>
+
+                            <p class="report-label">Total Departments</p>
+
+                            <h2 class="report-number"
+                                th:text="${totalDepartments}">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-xl-4">
+                        <div class="report-card">
+                            <div class="report-icon text-success">
+                                <i class="bi bi-calendar-check"></i>
+                            </div>
+
+                            <p class="report-label">Total Attendance Records</p>
+
+                            <h2 class="report-number"
+                                th:text="${totalAttendance}">0</h2>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Attendance Summary -->
+            <section class="report-section">
+
+                <h5 class="report-section-title">
+                    Attendance Status Summary
+                </h5>
+
+                <div class="row g-3">
+
+                    <div class="col-6 col-md-3">
+                        <div class="report-card">
+                            <div class="report-icon text-success">
+                                <i class="bi bi-check-circle"></i>
+                            </div>
+
+                            <p class="report-label">Present</p>
+
+                            <h2 class="report-number text-success"
+                                th:text="${presentCount}">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-3">
+                        <div class="report-card">
+                            <div class="report-icon text-danger">
+                                <i class="bi bi-x-circle"></i>
+                            </div>
+
+                            <p class="report-label">Absent</p>
+
+                            <h2 class="report-number text-danger"
+                                th:text="${absentCount}">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-3">
+                        <div class="report-card">
+                            <div class="report-icon text-warning">
+                                <i class="bi bi-clock"></i>
+                            </div>
+
+                            <p class="report-label">Half Day</p>
+
+                            <h2 class="report-number text-warning"
+                                th:text="${halfDayCount}">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-3">
+                        <div class="report-card">
+                            <div class="report-icon text-primary">
+                                <i class="bi bi-calendar-minus"></i>
+                            </div>
+
+                            <p class="report-label">Leave</p>
+
+                            <h2 class="report-number text-primary"
+                                th:text="${leaveCount}">0</h2>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Department Wise Report -->
+            <section class="report-section">
+
+                <div class="report-card">
+
+                    <h5 class="report-section-title">
+                        <i class="bi bi-building text-primary"></i>
+                        Department-wise Employee Report
+                    </h5>
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover align-middle report-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Department</th>
+                                    <th>Employee Count</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr th:each="entry : ${departmentReport}">
+                                    <td th:text="${entry.key}"></td>
+                                    <td class="fw-bold"
+                                        th:text="${entry.value}"></td>
+                                </tr>
+
+                                <tr th:if="${#maps.isEmpty(departmentReport)}">
+                                    <td colspan="2"
+                                        class="text-center text-secondary">
+                                        No department records found
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Monthly Attendance Report -->
+            <section class="report-section">
+
+                <div class="report-card">
+
+                    <h5 class="report-section-title">
+                        <i class="bi bi-calendar-month text-primary"></i>
+                        Monthly Attendance Report
+                    </h5>
+
+                    <!-- Month Selection -->
+                    <form th:action="@{/reports}"
+                          method="get"
+                          class="row g-3 align-items-end mb-4 report-month-form">
+
+                        <div class="col-12 col-md-6">
+
+                            <label class="form-label fw-semibold">
+                                Select Month
+                            </label>
+
+                            <input type="month"
+                                   name="month"
+                                   class="form-control"
+                                   th:value="${selectedMonth}"
+                                   required>
+
+                        </div>
+
+                        <div class="col-12 col-md-4">
+
+                            <button type="submit"
+                                    class="btn btn-primary w-100">
+
+                                <i class="bi bi-search"></i>
+                                View Report
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+
+                    <!-- Monthly Report Table -->
+                    <div class="table-responsive">
+
+                        <table class="table table-hover align-middle report-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Attendance Status</th>
+                                    <th>Total Records</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr th:each="entry : ${monthlyReport}">
+                                    <td th:text="${entry.key}"></td>
+                                    <td class="fw-bold"
+                                        th:text="${entry.value}"></td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script th:src="@{/js/theme.js}"></script>
+
+</body>
+</html>

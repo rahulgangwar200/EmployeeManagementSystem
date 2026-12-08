@@ -1,0 +1,747 @@
+
+/* =========================================
+   LIGHT THEME
+========================================= */
+
+:root {
+    --bg: #f4f7fc;
+    --text: #172554;
+    --card: #ffffff;
+    --nav: #0d47a1;
+    --primary: #0d6efd;
+    --border: #dee2e6;
+    --muted: #6c757d;
+}
+
+/* =========================================
+   DARK THEME
+========================================= */
+
+[data-theme="dark"] {
+    --bg: #111827;
+    --text: #f9fafb;
+    --card: #1f2937;
+    --nav: #0b1220;
+    --primary: #60a5fa;
+    --border: #374151;
+    --muted: #cbd5e1;
+}
+
+/* =========================================
+   GLOBAL
+========================================= */
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    transition: background 0.3s, color 0.3s;
+}
+
+.navbar {
+    background: var(--nav);
+}
+
+.text-secondary {
+    color: var(--muted) !important;
+}
+
+hr {
+    border-color: var(--border);
+}
+
+/* =========================================
+   CARDS
+========================================= */
+
+.hero-card,
+.login-card {
+    width: 100%;
+    max-width: 450px;
+    padding: 40px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+.dashboard-card {
+    height: auto;
+}
+
+/* =========================================
+   INPUTS
+========================================= */
+
+.form-control,
+.form-select {
+    background: var(--card);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+    background: #374151;
+    color: white;
+    border-color: #4b5563;
+}
+
+[data-theme="dark"] .form-control::placeholder {
+    color: #cbd5e1;
+}
+
+/* =========================================
+   THEME BUTTON
+========================================= */
+
+.theme-btn {
+    border: 1px solid white;
+    color: white;
+    background: transparent;
+    border-radius: 20px;
+    padding: 7px 13px;
+}
+
+.theme-btn:hover {
+    background: white;
+    color: #0d47a1;
+}
+
+/* =========================================
+   DASHBOARD SIDEBAR
+========================================= */
+
+.dashboard-sidebar {
+    min-height: calc(100vh - 56px);
+    background: var(--card);
+    border-right: 1px solid var(--border);
+}
+
+.sidebar-link {
+    display: block;
+    color: var(--text);
+    text-decoration: none;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 7px;
+    transition: 0.2s;
+}
+
+.sidebar-link i {
+    margin-right: 10px;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background: var(--nav);
+    color: white;
+}
+
+/* =========================================
+   STICKY NAVBAR SIDEBAR
+========================================= */
+
+.sticky-sidebar {
+    position: sticky;
+    top: 56px;
+    height: calc(100vh - 56px);
+    overflow-y: auto;
+    align-self: flex-start;
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
+.table {
+    color: var(--text);
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--text);
+    --bs-table-border-color: var(--border);
+}
+
+/* =========================================
+   MODAL
+========================================= */
+
+.modal-content {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.modal-header,
+.modal-footer {
+    border-color: var(--border);
+}
+
+.modal .btn-close {
+    filter: none;
+}
+
+[data-theme="dark"] .modal .btn-close {
+    filter: invert(1);
+}
+
+/* =========================================
+   SEARCHABLE EMPLOYEE DROPDOWN
+========================================= */
+
+.ts-wrapper .ts-control {
+    background: var(--card) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 8px;
+    min-height: 38px;
+}
+
+.ts-wrapper .ts-control input {
+    color: var(--text) !important;
+}
+
+.ts-wrapper .ts-control input::placeholder {
+    color: var(--muted) !important;
+}
+
+.ts-dropdown {
+    background: var(--card) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border) !important;
+}
+
+.ts-dropdown .option {
+    color: var(--text) !important;
+}
+
+.ts-dropdown .active {
+    background: var(--primary) !important;
+    color: white !important;
+}
+
+[data-theme="dark"] .ts-wrapper .ts-control,
+[data-theme="dark"] .ts-dropdown {
+    background: var(--card) !important;
+    color: var(--text) !important;
+}
+
+/* =========================================
+   DASHBOARD RESPONSIVE DESIGN
+========================================= */
+
+
+/* =========================================
+   MOBILE SIDEBAR DRAWER
+========================================= */
+
+/* Desktop: Hide mobile menu button */
+.mobile-menu-btn {
+    display: none;
+}
+
+/* Overlay */
+.sidebar-overlay {
+    display: none;
+}
+
+@media (max-width: 767.98px) {
+
+    .mobile-menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4px 9px;
+    }
+
+    .dashboard-sidebar {
+        position: fixed;
+        top: 56px;
+        left: 0;
+        width: 270px;
+        max-width: 80%;
+        height: calc(100vh - 56px);
+        min-height: 0;
+        z-index: 1050;
+        overflow-y: auto;
+        background: var(--card);
+        border-right: 1px solid var(--border);
+        border-bottom: none;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    .dashboard-sidebar.sidebar-open {
+        transform: translateX(0);
+    }
+
+    .sidebar-overlay {
+        display: block;
+        position: fixed;
+        inset: 56px 0 0 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 1040;
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.3s;
+    }
+
+    .sidebar-overlay.show {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .dashboard-main {
+        width: 100%;
+        padding: 15px !important;
+    }
+
+    body.sidebar-active {
+        overflow: hidden;
+    }
+}
+
+
+@media (max-width: 575.98px) {
+
+    .dashboard-main {
+        padding: 15px;
+    }
+
+    .dashboard-main h2 {
+        font-size: 23px;
+    }
+
+    .section-heading {
+        font-size: 17px;
+    }
+
+    .stat-number {
+        font-size: 25px;
+    }
+}
+
+/* =========================================
+   SETTINGS RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 767.98px) {
+
+    .settings-card {
+        padding: 18px;
+    }
+}
+
+/* =========================================
+   EMPLOYEE ATTENDANCE CALENDAR
+========================================= */
+
+/* Tablet and Mobile */
+
+@media (max-width: 991.98px) {
+
+    .attendance-calendar:not(.mb-2) {
+        align-items: start;
+    }
+
+    .attendance-calendar .calendar-day {
+        width: 100%;
+        height: auto !important;
+        min-height: 0 !important;
+        aspect-ratio: 1 / 1;
+        box-sizing: border-box;
+        border-radius: 50% !important;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2px;
+    }
+
+    .attendance-calendar .calendar-day .day-number {
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    .attendance-calendar .calendar-day .status-text {
+        display: none !important;
+    }
+
+    .attendance-calendar .calendar-day.empty {
+        background: transparent;
+        border: none;
+    }
+}
+
+/* Small Mobile */
+
+@media (max-width: 576px) {
+
+    .attendance-calendar {
+        gap: 4px;
+    }
+
+    .weekday {
+        font-size: 11px;
+        padding: 6px 0;
+    }
+
+    .calendar-day {
+        padding: 2px;
+    }
+
+    .calendar-navigation h4 {
+        font-size: 16px;
+    }
+
+    .calendar-navigation .btn {
+        font-size: 11px;
+        padding: 6px 8px;
+    }
+}
+
+/* =========================================
+   REPORTS RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 991.98px) {
+
+    .reports-sidebar {
+        min-height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .reports-content {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 575.98px) {
+
+    .navbar {
+        padding: 12px !important;
+        gap: 10px;
+    }
+
+    .navbar-brand {
+        font-size: 15px;
+        white-space: normal;
+        max-width: 100%;
+    }
+
+    .reports-content {
+        padding: 15px;
+    }
+
+    .report-heading h2 {
+        font-size: 23px;
+    }
+
+    .report-section-title {
+        font-size: 17px;
+    }
+
+    .report-card {
+        padding: 16px;
+    }
+
+    .report-number {
+        font-size: 25px;
+    }
+
+    .sidebar-link {
+        font-size: 13px;
+        padding: 10px;
+    }
+
+    .report-month-form .btn {
+        width: 100%;
+    }
+}
+
+
+
+/* =========================================
+   ATTENDANCE TABLE - TABLET RESPONSIVE
+========================================= */
+
+@media (min-width: 576px) and (max-width: 991.98px) {
+
+    #attendanceTable {
+        min-width: 720px;
+    }
+
+    #attendanceTable th {
+        white-space: nowrap;
+    }
+
+    #attendanceTable td {
+        vertical-align: middle;
+    }
+
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+}
+
+/* Mark Attendance Responsive */
+@media (max-width: 767.98px) {
+    .dashboard-main {
+        width: 100%;
+        padding: 15px !important;
+    }
+
+    .dashboard-main .card {
+        padding: 16px !important;
+        width: 100%;
+    }
+
+    .dashboard-main .form-control,
+    .dashboard-main .form-select {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .dashboard-main .btn {
+        margin-bottom: 5px;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .dashboard-main {
+        padding: 20px !important;
+    }
+
+    .dashboard-main .card {
+        padding: 18px !important;
+    }
+}
+
+
+/* =====================================
+   BULK ATTENDANCE TABLE
+===================================== */
+
+.bulk-attendance-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.bulk-total-badge {
+    background: rgba(13, 110, 253, 0.10);
+    color: var(--primary);
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.bulk-table-wrapper {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.bulk-attendance-table {
+    min-width: 850px;
+    background: var(--card);
+}
+
+.bulk-attendance-table thead th {
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 16px 14px;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--border);
+}
+
+.bulk-attendance-table tbody td {
+    padding: 15px 14px;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+}
+
+.bulk-attendance-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.bulk-attendance-table tbody tr:hover {
+    background: var(--bg);
+}
+
+.employee-avatar {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(13, 110, 253, 0.12);
+    color: var(--primary);
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+.employee-name {
+    color: var(--text);
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.department-badge {
+    display: inline-block;
+    padding: 6px 10px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.bulk-input {
+    min-width: 125px;
+    font-size: 13px;
+    border-radius: 7px;
+    padding: 9px 10px;
+}
+
+.bulk-attendance-table .form-control,
+.bulk-attendance-table .form-select {
+    background-color: var(--card);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.bulk-attendance-table .form-control:focus,
+.bulk-attendance-table .form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.15);
+}
+
+/* Dark Theme */
+
+[data-theme="dark"] .bulk-attendance-table {
+    --bs-table-bg: var(--card);
+    --bs-table-color: var(--text);
+    --bs-table-hover-bg: #27364a;
+    --bs-table-hover-color: var(--text);
+}
+
+[data-theme="dark"] .bulk-attendance-table thead th {
+    background: #27364a;
+    color: var(--muted);
+}
+
+[data-theme="dark"] .bulk-attendance-table tbody td {
+    color: var(--text);
+}
+
+[data-theme="dark"] .department-badge {
+    background: #27364a;
+    color: var(--text);
+    border-color: var(--border);
+}
+
+/* Responsive */
+
+@media (max-width: 767.98px) {
+
+    .bulk-attendance-card {
+        padding: 15px !important;
+    }
+
+    .bulk-attendance-table {
+        min-width: 850px;
+    }
+
+    .bulk-total-badge {
+        font-size: 12px;
+    }
+
+    .bulk-attendance-card .btn {
+        width: 100%;
+    }
+
+}
+
+
+/* =========================================
+   BULK ATTENDANCE RESPONSIVE
+========================================= */
+
+.bulk-attendance-card {
+    min-width: 0;
+    width: 100%;
+}
+
+.bulk-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.bulk-attendance-table {
+    min-width: 900px;
+    width: 100%;
+}
+
+.bulk-attendance-table th,
+.bulk-attendance-table td {
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.bulk-attendance-table .form-control,
+.bulk-attendance-table .form-select {
+    min-width: 125px;
+}
+
+@media (max-width: 767.98px) {
+
+    .dashboard-main {
+        padding: 12px !important;
+        min-width: 0;
+    }
+
+    .bulk-attendance-card {
+        padding: 14px !important;
+    }
+
+    .bulk-attendance-table {
+        min-width: 850px;
+    }
+
+    .bulk-attendance-table th,
+    .bulk-attendance-table td {
+        padding: 10px 8px;
+        font-size: 13px;
+    }
+
+    .employee-avatar {
+        flex-shrink: 0;
+    }
+}
+
+@media (max-width: 575.98px) {
+
+    .bulk-attendance-card {
+        padding: 12px !important;
+    }
+
+    .bulk-total-badge {
+        white-space: normal;
+    }
+}
+
+
+

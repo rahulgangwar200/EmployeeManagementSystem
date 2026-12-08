@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Attendance Management</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Tom Select CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/css/tom-select.bootstrap5.min.css"
+          rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+
+<div class="container-fluid">
+
+    <div class="row">
+
+        <!-- Sidebar -->
+        <aside th:replace="~{fragments/sidebar :: sidebar}"></aside>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Main Content -->
+       <main class="col-md-9 col-lg-10 p-3 p-md-4 dashboard-main">
+            <!-- Success Message -->
+            <div th:if="${success}"
+                 class="alert alert-success alert-dismissible fade show"
+                 role="alert">
+
+                <span th:text="${success}"></span>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert">
+                </button>
+
+            </div>
+            
+            <!-- Error Message -->
+<div th:if="${error}"
+     class="alert alert-danger alert-dismissible fade show"
+     role="alert">
+
+    <span th:text="${error}"></span>
+
+    <button type="button"
+            class="btn-close"
+            data-bs-dismiss="alert">
+    </button>
+
+</div>
+
+
+            <h2>Attendance Management</h2>
+
+            <p class="text-secondary">
+                Manage daily employee attendance.
+            </p>
+
+
+            <!-- Mark Attendance Button -->
+            <a th:href="@{/attendance/mark}"
+               class="btn btn-primary mb-3">
+
+                <i class="bi bi-plus-circle"></i>
+                Mark Attendance
+
+            </a>
+            
+            
+            <!-- Bulk Attendance Button -->
+<a th:href="@{/attendance/bulk}"
+   class="btn btn-success mb-3 ms-2">
+
+    <i class="bi bi-people-fill"></i>
+    Save All Attendance
+
+</a>
+
+
+            <!-- Date Filter -->
+            <form th:action="@{/attendance/filter}"
+                  method="get"
+                  class="row g-2 mb-3">
+
+                <div class="col-md-4">
+
+                    <input type="date"
+                           name="date"
+                           class="form-control"
+                           th:value="${selectedDate}"
+                           required>
+
+                </div>
+
+                <div class="col-auto">
+
+                    <button type="submit" class="btn btn-primary">
+
+                        <i class="bi bi-funnel"></i>
+                        Filter
+
+                    </button>
+
+                </div>
+
+                <div class="col-auto">
+
+                    <a th:href="@{/attendance}"
+                       class="btn btn-secondary">
+
+                        Reset
+
+                    </a>
+
+                </div>
+
+            </form>
+
+
+            <!-- Employee Search and View History -->
+            <form th:action="@{/attendance/employee/0}"
+                  method="get"
+                  class="row g-2 mb-3"
+                  id="employeeFilterForm">
+
+                <div class="col-md-4">
+
+                    <select class="form-select"
+                            id="employeeSelect"
+                            required>
+
+                        <option value="">Select Employee</option>
+
+                        <option th:each="emp : ${employees}"
+                                th:value="${emp.id}"
+                                th:text="${emp.firstName + ' ' + emp.lastName}"
+                                th:selected="${selectedEmployeeId != null and selectedEmployeeId == emp.id}">
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-auto">
+
+                    <button type="button"
+                            id="viewHistoryButton"
+                            class="btn btn-primary">
+
+                        <i class="bi bi-search"></i>
+                        View History
+
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            <!-- Attendance Table -->
+            <div class="table-responsive mt-3">
+
+                <table class="table table-hover"
+                       id="attendanceTable">
+
+                    <thead>
+
+                        <tr>
+                            <th>ID</th>
+                            <th>Employee Name</th>
+                            <th>Date</th>
+                            <th>Check In</th>
+                            <th>Check Out</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        <tr th:each="attendance : ${attendances}">
+
+                            <td th:text="${attendance.id}"></td>
+
+                            <td class="employee-name"
+                                th:data-employee-id="${attendance.employee.id}"
+                                th:text="${attendance.employee.firstName + ' ' + attendance.employee.lastName}">
+                            </td>
+
+                            <td th:text="${attendance.attendanceDate}"></td>
+
+                            <td th:text="${attendance.checkInTime}"></td>
+
+                            <td th:text="${attendance.checkOutTime}"></td>
+
+                            <td>
+
+                                <span th:text="${attendance.status}"
+                                      class="badge bg-success">
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <a th:href="@{/attendance/edit/{id}(id=${attendance.id})}"
+                                   class="btn btn-sm btn-outline-primary">
+
+                                    <i class="bi bi-pencil-square"></i>
+                                    Edit
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+
+                        <!-- Server-side No Records -->
+                        <tr th:if="${#lists.isEmpty(attendances)}"
+                            id="serverNoRecords">
+
+                            <td colspan="7"
+                                class="text-center text-secondary">
+
+                                No attendance records found.
+
+                            </td>
+
+                        </tr>
+
+
+                        <!-- Client-side No Matching Records -->
+                        <tr id="clientNoResults" style="display: none;">
+
+                            <td colspan="7"
+                                class="text-center text-secondary">
+
+                                No matching attendance records found.
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+<!-- Theme JS -->
+<script th:src="@{/js/theme.js}"></script>
+
+<!-- Tom Select JS -->
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js">
+</script>
+
+
+<!-- Employee Search JavaScript -->
+<script>
+
+    const employeeSearch = new TomSelect("#employeeSelect", {
+
+        create: false,
+
+        placeholder: "Search employee by name...",
+
+        onType: function(value) {
+
+            filterAttendance(value, null);
+
+        },
+
+        onChange: function(value) {
+
+            if (value) {
+
+                filterAttendance("", value);
+
+            } else {
+
+                filterAttendance("", null);
+
+            }
+
+        }
+
+    });
+
+
+    // Filter Attendance Records
+    function filterAttendance(keyword, employeeId) {
+
+        keyword = keyword.trim().toLowerCase();
+
+        const rows = document.querySelectorAll(
+            "#attendanceTable tbody tr"
+        );
+
+        let visibleCount = 0;
+        let totalEmployeeRows = 0;
+
+        rows.forEach(function(row) {
+
+            const nameCell = row.querySelector(".employee-name");
+
+            if (!nameCell) {
+                return;
+            }
+
+            totalEmployeeRows++;
+
+            const employeeName =
+                nameCell.textContent.trim().toLowerCase();
+
+            const rowEmployeeId =
+                nameCell.dataset.employeeId;
+
+            let showRow = true;
+
+            // Filter by selected employee
+            if (employeeId) {
+
+                showRow = rowEmployeeId === employeeId;
+
+            }
+
+            // Filter while typing employee name
+            else if (keyword) {
+
+                showRow = employeeName.includes(keyword);
+
+            }
+
+            row.style.display = showRow ? "" : "none";
+
+            if (showRow) {
+                visibleCount++;
+            }
+
+        });
+
+
+        // Show message if no matching records
+        const noResultsRow =
+            document.getElementById("clientNoResults");
+
+        if (totalEmployeeRows > 0 && visibleCount === 0) {
+
+            noResultsRow.style.display = "";
+
+        } else {
+
+            noResultsRow.style.display = "none";
+
+        }
+
+    }
+
+
+    // Prevent Enter from submitting the form
+    document.getElementById("employeeFilterForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+        });
+
+
+    // Open Employee Attendance Calendar
+    document.getElementById("viewHistoryButton")
+        .addEventListener("click", function() {
+
+            const employeeId = employeeSearch.getValue();
+
+            if (employeeId) {
+
+                window.location.href =
+                    "/attendance/employee/" + employeeId;
+
+            }
+
+        });
+
+</script>
+
+</body>
+</html>

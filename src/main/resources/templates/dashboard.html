@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EMS | Admin Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .dashboard-main {
+            min-width: 0;
+            padding: 25px;
+        }
+
+        .dashboard-card { 
+            border-radius: 16px;
+            transition: 0.2s ease;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .stat-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .stat-number {
+            font-size: 30px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .section-heading {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .dashboard-section {
+            margin-top: 30px;
+        }
+
+        .dashboard-table {
+            min-width: 450px;
+        }
+
+        .dashboard-table th {
+            white-space: nowrap;
+        }
+
+        .dashboard-table td {
+            vertical-align: middle;
+        }
+
+        .attendance-progress {
+            height: 12px;
+            border-radius: 20px;
+        }
+
+       
+
+       
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- Sidebar -->
+        <aside th:replace="~{fragments/sidebar :: sidebar}"></aside>
+
+
+        <!-- Main Content -->
+        <main class="col-md-9 col-lg-10 dashboard-main">
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+            <!-- Heading -->
+            <div class="mb-4">
+
+                <h2 class="fw-bold">
+                    Dashboard Overview
+                </h2>
+
+                <p class="text-secondary">
+                    Welcome back, Admin!
+                    Here's what's happening in your organization.
+                </p>
+
+            </div>
+
+
+            <!-- Employee Statistics -->
+            <section>
+
+                <h5 class="section-heading">
+                    Employee Overview
+                </h5>
+
+                <div class="row g-3">
+
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="dashboard-card p-4">
+
+                            <i class="bi bi-people stat-icon text-primary"></i>
+
+                            <h6 class="text-secondary mt-2">
+                                Total Employees
+                            </h6>
+
+                            <h2 class="stat-number"
+                                th:text="${totalEmployees}">0</h2>
+
+                        </div>
+                    </div>
+
+
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="dashboard-card p-4">
+
+                            <i class="bi bi-person-check stat-icon text-success"></i>
+
+                            <h6 class="text-secondary mt-2">
+                                Active Employees
+                            </h6>
+
+                            <h2 class="stat-number text-success"
+                                th:text="${activeEmployees}">0</h2>
+
+                        </div>
+                    </div>
+
+
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="dashboard-card p-4">
+
+                            <i class="bi bi-person-x stat-icon text-danger"></i>
+
+                            <h6 class="text-secondary mt-2">
+                                Inactive Employees
+                            </h6>
+
+                            <h2 class="stat-number text-danger"
+                                th:text="${inactiveEmployees}">0</h2>
+
+                        </div>
+                    </div>
+
+
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="dashboard-card p-4">
+
+                            <i class="bi bi-building stat-icon text-primary"></i>
+
+                            <h6 class="text-secondary mt-2">
+                                Total Departments
+                            </h6>
+
+                            <h2 class="stat-number"
+                                th:text="${totalDepartments}">0</h2>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Today's Attendance -->
+            <section class="dashboard-section">
+
+                <h5 class="section-heading">
+                    Today's Attendance Overview
+                </h5>
+
+                <div class="row g-3">
+
+                    <div class="col-6 col-md-3">
+                        <div class="dashboard-card p-4">
+
+                            <i class="bi bi-check-circle stat-icon text-success"></i>
+
+                            <h6 class="text-secondary">
+                                Present Today
+                            </h6>
+
+                            <h2 class="stat-number text-success"
+                                th:text="${todayPresent}">0</h2>
+
+                        </div>
+                    </div>
+
+
+                    <div class="col-6 col-md-3">
+                        <div class="dashboard-card p-4">
+
+                            <i class="bi bi-x-circle stat-icon text-danger"></i>
+
+                            <h6 class="text-secondary">
+                                Absent Today
+                            </h6>
+
+                            <h2 class="stat-number text-danger"
+                                th:text="${todayAbsent}">0</h2>
+
+                        </div>
+                    </div>
+
+
+                    <div class="col-6 col-md-3">
+                        <div class="dashboard-card p-4">
+
+                            <i class="bi bi-calendar-check stat-icon text-primary"></i>
+
+                            <h6 class="text-secondary">
+                                Total Marked
+                            </h6>
+
+                            <h2 class="stat-number"
+                                th:text="${todayAttendance}">0</h2>
+
+                        </div>
+                    </div>
+
+
+                    <div class="col-6 col-md-3">
+                        <div class="dashboard-card p-4">
+
+                            <i class="bi bi-percent stat-icon text-warning"></i>
+
+                            <h6 class="text-secondary">
+                                Attendance Percentage
+                            </h6>
+
+                            <h2 class="stat-number text-warning"
+                                th:text="${#numbers.formatDecimal(attendancePercentage, 1, 2)} + '%'">
+                                0%
+                            </h2>
+
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- Attendance Progress -->
+                <div class="dashboard-card p-4 mt-3">
+
+                    <div class="d-flex justify-content-between mb-2">
+
+                        <h6 class="fw-bold mb-0">
+                            Today's Attendance Progress
+                        </h6>
+
+                        <span class="fw-bold text-success"
+                              th:text="${#numbers.formatDecimal(attendancePercentage, 1, 2)} + '%'">
+                            0%
+                        </span>
+
+                    </div>
+
+                    <div class="progress attendance-progress">
+
+                        <div class="progress-bar bg-success"
+                             role="progressbar"
+                             th:style="'width: ' + ${attendancePercentage} + '%' "
+                             th:attr="aria-valuenow=${attendancePercentage}"
+                             aria-valuemin="0"
+                             aria-valuemax="100">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Department Statistics -->
+            <section class="dashboard-section">
+
+                <div class="dashboard-card p-4">
+
+                    <h5 class="section-heading">
+                        <i class="bi bi-building text-primary"></i>
+                        Department-wise Employee Statistics
+                    </h5>
+
+                    <div class="table-responsive">
+
+                        <table class="table align-middle dashboard-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Department Name</th>
+                                    <th>Employee Count</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr th:each="entry : ${departmentReport}">
+
+                                    <td th:text="${entry.key}"></td>
+
+                                    <td class="fw-bold"
+                                        th:text="${entry.value}"></td>
+
+                                </tr>
+
+                                <tr th:if="${#maps.isEmpty(departmentReport)}">
+
+                                    <td colspan="2"
+                                        class="text-center text-secondary">
+                                        No department records found
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Recent Employees -->
+            <section class="dashboard-section">
+
+                <div class="dashboard-card p-4">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+
+                        <h5 class="section-heading mb-0">
+                            <i class="bi bi-clock-history text-primary"></i>
+                            Recent Employees
+                        </h5>
+
+                        <a th:href="@{/employees}"
+                           class="btn btn-primary btn-sm">
+                            View All
+                        </a>
+
+                    </div>
+
+
+                    <div class="table-responsive">
+
+                        <table class="table align-middle dashboard-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th>Designation</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr th:each="employee : ${recentEmployees}">
+
+                                    <td>
+                                        <span th:text="${employee.firstName + ' ' + employee.lastName}">
+                                        </span>
+                                    </td>
+
+                                    <td th:text="${employee.department}"></td>
+
+                                    <td th:text="${employee.designation}"></td>
+
+                                    <td>
+
+                                        <span th:if="${employee.status == 'Active'}"
+                                              class="badge bg-success">
+                                            Active
+                                        </span>
+
+                                        <span th:unless="${employee.status == 'Active'}"
+                                              class="badge bg-secondary"
+                                              th:text="${employee.status}">
+                                        </span>
+
+                                    </td>
+
+                                </tr>
+
+
+                                <tr th:if="${#lists.isEmpty(recentEmployees)}">
+
+                                    <td colspan="4"
+                                        class="text-center text-secondary">
+                                        No employees found
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script th:src="@{/js/theme.js}"></script>
+
+</body>
+</html>

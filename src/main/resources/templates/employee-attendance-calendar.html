@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Attendance History</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .attendance-calendar {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .weekday {
+            text-align: center;
+            font-weight: 600;
+            padding: 10px 2px;
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        .calendar-day {
+            min-width: 0;
+            min-height: 85px;
+            padding: 10px 4px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            text-align: center;
+            background: var(--card);
+            color: var(--text);
+            overflow-wrap: anywhere;
+        }
+
+        .calendar-day.empty {
+            border: none;
+            background: transparent;
+        }
+
+        .calendar-day .day-number {
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .calendar-day .status-text {
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .attendance-present {
+            background: #d1e7dd;
+            color: #0f5132;
+            border-color: #badbcc;
+        }
+
+        .attendance-absent {
+            background: #f8d7da;
+            color: #842029;
+            border-color: #f5c2c7;
+        }
+
+        .attendance-halfday {
+            background: #fff3cd;
+            color: #664d03;
+            border-color: #ffecb5;
+        }
+
+        .attendance-leave {
+            background: #cfe2ff;
+            color: #084298;
+            border-color: #b6d4fe;
+        }
+
+        .calendar-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .calendar-navigation h4 {
+            text-align: center;
+            margin: 0;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+        }
+
+        .legend-color {
+            width: 13px;
+            height: 13px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container-fluid">
+
+    <div class="row">
+
+        <!-- Sidebar -->
+        <aside th:replace="~{fragments/sidebar :: sidebar}"></aside>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Main Content -->
+        <main class="col-md-9 col-lg-10 p-3 p-md-4 dashboard-main">
+
+            <h2>Employee Attendance History</h2>
+
+            <p class="text-secondary">
+                Employee:
+                <strong th:text="${employee.firstName + ' ' + employee.lastName}">
+                </strong>
+            </p>
+
+            <!-- Calendar -->
+            <div class="dashboard-card p-3 p-md-4"
+                 id="attendanceCalendar">
+
+                <!-- Month Navigation -->
+                <div class="calendar-navigation mb-4">
+
+                    <a class="btn btn-outline-primary"
+                       th:href="@{/attendance/employee/{id}(id=${employee.id},month=${previousMonth})}">
+
+                        <i class="bi bi-chevron-left"></i>
+
+                        <span class="d-none d-sm-inline">Previous</span>
+
+                    </a>
+
+                    <h4 th:text="${selectedMonth}">
+                        Month
+                    </h4>
+
+                    <a class="btn btn-outline-primary"
+                       th:href="@{/attendance/employee/{id}(id=${employee.id},month=${nextMonth})}">
+
+                        <span class="d-none d-sm-inline">Next</span>
+
+                        <i class="bi bi-chevron-right"></i>
+
+                    </a>
+
+                </div>
+
+                <!-- Weekdays -->
+                <div class="attendance-calendar mb-2">
+
+                    <div class="weekday">Mon</div>
+                    <div class="weekday">Tue</div>
+                    <div class="weekday">Wed</div>
+                    <div class="weekday">Thu</div>
+                    <div class="weekday">Fri</div>
+                    <div class="weekday">Sat</div>
+                    <div class="weekday">Sun</div>
+
+                </div>
+
+                <!-- Calendar Dates -->
+                <div class="attendance-calendar">
+
+                    <div th:each="slot : ${#numbers.sequence(0, daysInMonth + firstDayOffset - 1)}"
+                         class="calendar-day"
+                         th:classappend="${slot < firstDayOffset ? 'empty' :
+                            attendanceMap.get(slot - firstDayOffset + 1) == 'Present' ? 'attendance-present' :
+                            attendanceMap.get(slot - firstDayOffset + 1) == 'Absent' ? 'attendance-absent' :
+                            attendanceMap.get(slot - firstDayOffset + 1) == 'Half Day' ? 'attendance-halfday' :
+                            attendanceMap.get(slot - firstDayOffset + 1) == 'Leave' ? 'attendance-leave' : ''}">
+
+                        <th:block th:if="${slot >= firstDayOffset}">
+
+                            <div class="day-number"
+                                 th:text="${slot - firstDayOffset + 1}">
+                            </div>
+
+                            <div class="status-text"
+                                 th:text="${attendanceMap.get(slot - firstDayOffset + 1) != null
+                                   ? attendanceMap.get(slot - firstDayOffset + 1)
+                                   : '-'}">
+                            </div>
+
+                        </th:block>
+
+                    </div>
+
+                </div>
+
+                <!-- Calendar Legend -->
+                <div class="d-flex flex-wrap gap-3 mt-4">
+
+                    <div class="legend-item">
+                        <span class="legend-color attendance-present"></span>
+                        Present
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="legend-color attendance-absent"></span>
+                        Absent
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="legend-color attendance-halfday"></span>
+                        Half Day
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="legend-color attendance-leave"></span>
+                        Leave
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Monthly Summary -->
+            <h5 class="mb-3 mt-4">Monthly Summary</h5>
+
+            <div class="row g-3 mb-4">
+
+                <div class="col-6 col-lg-3">
+                    <div class="dashboard-card p-3">
+                        <h6 class="text-success">Present</h6>
+                        <h3 th:text="${totalPresent}">0</h3>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="dashboard-card p-3">
+                        <h6 class="text-danger">Absent</h6>
+                        <h3 th:text="${totalAbsent}">0</h3>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="dashboard-card p-3">
+                        <h6 class="text-warning">Half Day</h6>
+                        <h3 th:text="${totalHalfDay}">0</h3>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="dashboard-card p-3">
+                        <h6 class="text-primary">Leave</h6>
+                        <h3 th:text="${totalLeave}">0</h3>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Attendance Percentage -->
+            <div class="dashboard-card p-3 mb-4">
+
+                <h5>Attendance Percentage</h5>
+
+                <h3 th:text="${#numbers.formatDecimal(attendancePercentage, 1, 2) + '%'}">
+                    0%
+                </h3>
+
+                <div class="progress" style="height: 12px;">
+
+                    <div class="progress-bar bg-success"
+                         role="progressbar"
+                         th:style="'width:' + ${attendancePercentage} + '%'">
+                    </div>
+
+                </div>
+
+                <!-- Back Button -->
+                <div class="mt-4">
+
+                    <a th:href="@{/attendance}"
+                       class="btn btn-secondary">
+
+                        <i class="bi bi-arrow-left"></i>
+                        Back to Attendance
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</div>
+
+<!-- Theme JS -->
+<script th:src="@{/js/theme.js}"></script>
+
+</body>
+</html>
